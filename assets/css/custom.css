@@ -1,0 +1,355 @@
+:root {
+  /* Extended palette */
+  --clr-black-900: #0B090A;
+  --clr-black-800: #161A1D;
+  --clr-red-900: #660708;
+  --clr-red-800: #A4161A;
+  --clr-red-700: #BA181B; /* primary */
+  --clr-red-600: #E5383B;
+  --clr-gray-500: #B1A7A6;
+  --clr-gray-300: #D3D3D3;
+  --clr-gray-100: #F5F3F4;
+  --clr-white: #FFFFFF;
+
+  /* Theme tokens */
+  --brand-red: var(--clr-red-700);
+  --brand-red-hover: var(--clr-red-600);
+  --theme-gray: var(--clr-black-800);
+  --theme-gray-muted: var(--clr-gray-500);
+  --theme-gray-light: var(--clr-gray-100);
+}
+
+/* Smooth scrolling and better font rendering */
+html { scroll-behavior: smooth; }
+body { 
+  -webkit-font-smoothing: antialiased; 
+  -moz-osx-font-smoothing: grayscale; 
+  background-image: url('../img/home-page-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--clr-black-800);
+  font-family: 'Open Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Merriweather', serif;
+  font-weight: 700;
+}
+
+h1 { font-weight: 900; }
+h2 { font-weight: 700; }
+h3 { font-weight: 700; }
+h4 { font-weight: 600; }
+h5 { font-weight: 600; }
+h6 { font-weight: 600; }
+
+/* Utility helpers for brand */
+.brand-gradient {
+  background: hsla(0, 0%, 42%, 1);
+  background: linear-gradient(135deg, hsla(0, 0%, 42%, 1) 0%, hsla(0, 0%, 27%, 1) 49%, hsla(180, 1%, 21%, 1) 100%);
+  background: -moz-linear-gradient(135deg, hsla(0, 0%, 42%, 1) 0%, hsla(0, 0%, 27%, 1) 49%, hsla(180, 1%, 21%, 1) 100%);
+  background: -webkit-linear-gradient(135deg, hsla(0, 0%, 42%, 1) 0%, hsla(0, 0%, 27%, 1) 49%, hsla(180, 1%, 21%, 1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#6C6C6C", endColorstr="#454545", GradientType=1);
+}
+
+.btn { display:inline-flex; align-items:center; justify-content:center; border-radius:0.375rem; padding:0.5rem 1rem; font-size:0.875rem; line-height:1.25rem; font-weight:500; transition:all .15s ease; }
+.btn-primary { background-color: var(--brand-red); color: #fff; }
+.btn-primary:hover { background-color: var(--brand-red-hover); }
+
+/* Header active state */
+a.nav-link.active { color: var(--brand-red); font-weight: 600; }
+a.nav-link { color: var(--clr-black-800); }
+a.nav-link:hover { color: var(--brand-red); }
+
+/* Header navigation specific styles */
+.header-bg a.nav-link { 
+  color: white; 
+  position: relative;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.header-bg a.nav-link:hover { 
+  color: white; 
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.header-bg a.nav-link.active { 
+  color: white; 
+  background-color: rgba(186, 24, 27, 0.1);
+  font-weight: 600;
+}
+
+.header-bg a.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--brand-red);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.header-bg a.nav-link:hover::after,
+.header-bg a.nav-link.active::after {
+  width: 80%;
+}
+
+/* Contact button styling */
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  background-color: var(--brand-red);
+  color: white;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid transparent;
+  min-width: 2.75rem;
+  height: 2.75rem;
+}
+
+.contact-btn:hover {
+  background-color: var(--brand-red-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(186, 24, 27, 0.3);
+  color: white;
+}
+
+.contact-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contact-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.contact-btn:hover svg {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Lightbox tweak for iOS notch */
+#lightbox { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+
+/* Theme overrides using extended palette */
+.bg-white { background-color: var(--clr-white) !important; }
+.bg-gray-100 { background-color: var(--clr-gray-100) !important; }
+.bg-gray-200 { background-color: var(--clr-gray-300) !important; }
+.border-gray-200 { border-color: var(--clr-gray-300) !important; }
+.border-gray-800 { border-color: var(--clr-black-800) !important; }
+.text-gray-600, .text-gray-700 { color: var(--clr-black-800) !important; }
+.text-gray-900 { color: var(--clr-black-900) !important; }
+.bg-gray-900 { background-color: var(--clr-black-900) !important; }
+.text-gray-300, .text-gray-200 { color: #ffffff !important; }
+
+/* Section blurred background helper */
+.section-bg { position: relative; isolation: isolate; }
+.section-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+.section-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 9, 10, 0.45);
+  z-index: 0;
+}
+.section-bg > * { position: relative; z-index: 1; }
+
+/* Optional image-based fallback for older browsers */
+.section-bg > img.section-bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+
+/* Header and footer background */
+.header-bg {
+  background: rgba(44, 44, 44, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bg {
+  background: rgba(44, 44, 44, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hero section styling */
+.hero-section {
+  background-image: url('../img/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.8) 100%);
+  backdrop-filter: blur(3px) brightness(0.8) contrast(1.2);
+  -webkit-backdrop-filter: blur(3px) brightness(0.8) contrast(1.2);
+  z-index: 1;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.2) 100%),
+              radial-gradient(circle at 30% 20%, rgba(186, 24, 27, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(186, 24, 27, 0.05) 0%, transparent 50%);
+  z-index: 1;
+  animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+.hero-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Text background shadow effect */
+.hero-section .max-w-6xl {
+  position: relative;
+}
+
+.hero-section .max-w-6xl::before {
+  content: '';
+  position: absolute;
+  top: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 350%;
+  height: calc(100% + 600px);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.4) 20%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0.05) 80%, transparent 95%);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+/* Hero animations */
+@keyframes heroGlow {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-section h1 {
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero-section h2 {
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.hero-section p {
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.hero-section .flex {
+  animation: fadeInUp 1s ease-out 0.8s both;
+}
+
+/* Static particles effect */
+.hero-section::before {
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.05), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.05), transparent),
+    radial-gradient(2px 2px at 160px 30px, rgba(255, 255, 255, 0.1), transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Footer navigation hover effects */
+footer a.nav-link:hover {
+  color: #E5383B !important;
+  text-shadow: 0 0 4px rgba(229, 56, 59, 0.4);
+}
+
+footer a.nav-link.active {
+  color: #E5383B !important;
+  text-shadow: 0 0 4px rgba(229, 56, 59, 0.4);
+}
+
+/* Footer address hover effect */
+footer .cursor-pointer .nav-link {
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+footer .cursor-pointer:hover .nav-link {
+  color: #E5383B !important;
+  text-shadow: 0 0 4px rgba(229, 56, 59, 0.4);
+}
+
+/* Footer contact links hover effect */
+footer a:hover {
+  color: #E5383B !important;
+  text-shadow: 0 0 4px rgba(229, 56, 59, 0.4);
+}
+
+/* Map bar contact buttons hover effects */
+.header-bg .cursor-pointer {
+  position: relative;
+}
+
+.header-bg .cursor-pointer::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #E5383B;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.header-bg .cursor-pointer:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-1px);
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.header-bg .cursor-pointer:hover::after {
+  width: 80%;
+}
+
+
+
